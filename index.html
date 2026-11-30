@@ -533,7 +533,7 @@ footer .hand{font-size:1.5rem;color:var(--mustard)}
 (function(){
   var MAIL = "saachigupta52@gmail.com";
   // Google Apps Script web app that stores inquiries + feedback (Google Sheet)
-  var SHEET_URL = "https://script.google.com/macros/s/AKfycbxYYTJGZRiz8r_DHc_PBM2GniwXiS2RisUIayau0po/dev";
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbwfhKvQQkxKj7Owmbb-bPdBkTl0zwWCbQMJc2RPg9nMKrPN3iLzsaAPt4ZDUKBy1C96/exec";
   window.ppLast = null;
   window.ppSheet = function(data){
     if(!SHEET_URL) return false;
@@ -604,7 +604,7 @@ footer .hand{font-size:1.5rem;color:var(--mustard)}
 
   function logInquiry(v){
     window.ppLast = v;
-    window.ppSheet({type:'inquiry', name:v.name, phone:v.phone, email:v.email, service:el('iService').value, deadline:el('iDeadline').value, details:el('iDetails').value.trim()});
+    window.ppSheet({type:'inquiry', name:v.name, phone:v.phone, email:v.email, service:el('iService').value, itemType:el('iService').value, deadline:el('iDeadline').value, details:el('iDetails').value.trim(), requirements:el('iDetails').value.trim()});
   }
 
   f.addEventListener('submit', function(e){
